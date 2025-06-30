@@ -38,11 +38,20 @@ Pre-processing for both datasets was conducted as follows:
 
 ### 1. Pre-process anatomical scans with Freesurfer
 
+We run T1 scans through Freesurfer ```recon-all``` pipeline prior to any other analyses. The main purpose for doing this is to have subject specific masks of the grey matter ribbon, white matter and CSF compartments that will be used later as part of basic denoiding.
+
 This is accomplished using the following scripts:
 
 * ```Discovery Dataset```: use [```S00a_Freesurfer.discovery.CreateSwarm.sh```](../code/bash/S00a_Freesurfer.discovery.CreateSwarm.sh)
 
-* ```Evaluation Dataset```: use ```S00a_Freesurfer.evaluation.CreateSwarm.sh```
+* ```Evaluation Dataset```: use [```S00a_Freesurfer.evaluation.CreateSwarm.sh```](../code/bash/S00a_Freesurfer.evaluation.CreateSwarm.sh)
 
+### 2. Convert freesurfer outputs to SUMA/AFNI readable files
 
-The first thing
+Next, we run AFNI program ```@SUMA_Make_Spec_FS``` to convert Freesurfer surfaces to SUMA format and parcellation files to NIFTI format.
+
+This is accomplished using the following scripts:
+
+* ```Discovery Dataset```: use [```00b_Freesurfer2AFNI.discovery.CreateSwarm.sh```](../code/bash/00b_Freesurfer2AFNI.discovery.CreateSwarm.sh)
+
+* ```Evaluation Dataset```: use [```00b_Freesurfer2AFNI.evaluation.CreateSwarm.sh```](../code/bash/00b_Freesurfer2AFNI.evaluation.CreateSwarm.sh)
