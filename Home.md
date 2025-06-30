@@ -40,7 +40,7 @@ Pre-processing for both datasets was conducted as follows:
 
 This is accomplished using the following scripts:
 
-* ```Discovery Dataset```: use [```S00a_Freesurfer.discovery.CreateSwarm.sh```](../bash/S00a_Freesurfer.discovery.CreateSwarm.sh)
+* ```Discovery Dataset```: use [```S00a_Freesurfer.discovery.CreateSwarm.sh```](../code/bash/S00a_Freesurfer.discovery.CreateSwarm.sh)
 
 * ```Evaluation Dataset```: use ```S00a_Freesurfer.evaluation.CreateSwarm.sh```
 
