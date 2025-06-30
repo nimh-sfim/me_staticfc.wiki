@@ -10,7 +10,7 @@ In this wiki you will find instructions of how to conduct the analyses by runnin
 2. NORDIC: available [here](https://github.com/SteenMoeller/NORDIC_Raw)
 3. Freesurfer: for pre-processing of anatomical data
 4. AFNI: for pre-processing of anatomical and functional data
-5. Phython: please see provided [yaml](add link when available) file to see all required packages.
+5. Phython environment: please see provided [yaml](add link when available) file to see all required packages.
 
 # Datasets used in this work
 
@@ -84,5 +84,15 @@ NORDIC denoising (when applicable) must be performed on functional data prior to
 
 There are different flavors of NORDIC, with one version requiring both magnitude and phase data, and another version requiring only magnitude data. Here we use the magnitude-only version, as no phase data is available for either dataset.
 
-Here we use
+To run NORDIC denoising, please use the following scripts:
+
+* ```Evaluation Dataset```: use [```S02_NORDIC_Denosing.evaluation.CreateSwarm.sh```](../code/bash/S02_NORDIC_Denosing.evaluation.CreateSwarm.sh)
+
+* ```Discovery Dataset```: use [```S02_NORDIC_Denosing.discovery.CreateSwarm.sh```](../code/bash/S02_NORDIC_Denosing.discovery.CreateSwarm.sh)
+
+These scripts create the batch jobs that will call [```run_NORDIC.sh```](../code/matlab/run_NORDIC.sh). This is a short bash script that opens a matlab session and runs the NORDIC software on a given dataset. For the purpose of this project, NORDIC is run separately on each echo. Also, note that you will have to change the path to your NORDIC installation on line 25 (addpath call).
+
+### 5. Evaluate NORDIC denoising
+
+
 
