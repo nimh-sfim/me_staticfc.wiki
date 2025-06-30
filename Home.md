@@ -94,5 +94,17 @@ These scripts create the batch jobs that will call [```run_NORDIC.sh```](../code
 
 ### 5. Evaluate NORDIC denoising
 
+To ensure that NORDIC performed as expected, we next estimate the amount of thermal noise in each dataset. We do this independently for each echo time. Optimally, estimation of thermal noise requires the acquisition of a few "noise" scans during which the RF gradients are Off. Our data does not contain such "noise" volumes, so we have to use an alternative method that estimates thermal noise from a region of interest outside the brain devoid of signal contributions. 
 
+To estimate the thermal noise in each echo, please use the following scripts:
+
+* ```Discovery Dataset```: [```S03_ThermalNoise_Estimation.discovery.CreateSwarm.sh```](../code/bash/S03_ThermalNoise_Estimation.discovery.CreateSwarm.sh)
+
+* ```Evaluation Dataset```: [```S03_ThermalNoise_Estimation.evaluation.CreateSwarm.sh```](../code/bash/S03_ThermalNoise_Estimation.evaluation.CreateSwarm.sh)
+
+These scripts create swarm files with one entry per echo per scan that call [```S03_ThermalNoise_Estimation.sh```](../code/bash/S03_ThermalNoise_Estimation.sh). This program does two things: 1) generates an ROI free of signal contributions by ensuring signal levels are the same across all echoes; 2) Estimates the standard deviation across space within the ROI for each acquisition and then averages those.
+
+Once we have estimates of thermal noise for all scans and echoes, we use notebook [```N00_NORDIC_Evalaution.ipynb```](../code/notebooks/N00_NORDIC_Evalaution.ipynb) to load these estimates and show them as bar plots.
+
+<center>[ADD FIGURE HERE]</center>
 
