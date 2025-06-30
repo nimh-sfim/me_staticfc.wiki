@@ -4,6 +4,14 @@ This repository contains the code used for this publication "TO BE DETERMINED"
 
 In this wiki you will find instructions of how to conduct the analyses by running all notebooks in the correct order (as described below).
 
+# Sofware Requirements
+
+1. Matlab: it is used to run NORDIC denoising
+2. NORDIC: available [here](https://github.com/SteenMoeller/NORDIC_Raw)
+3. Freesurfer: for pre-processing of anatomical data
+4. AFNI: for pre-processing of anatomical and functional data
+5. Phython: please see provided [yaml](add link when available) file to see all required packages.
+
 # Datasets used in this work
 
 In this work, we utilize two different datasets:
@@ -52,9 +60,9 @@ Next, we run AFNI program [```@SUMA_Make_Spec_FS```](https://afni.nimh.nih.gov/p
 
 This is accomplished using the following scripts:
 
-* ```Discovery Dataset```: use [```00b_Freesurfer2AFNI.discovery.CreateSwarm.sh```](../code/bash/00b_Freesurfer2AFNI.discovery.CreateSwarm.sh)
+* ```Discovery Dataset```: use [```S00b_Freesurfer2AFNI.discovery.CreateSwarm.sh```](../code/bash/00b_Freesurfer2AFNI.discovery.CreateSwarm.sh)
 
-* ```Evaluation Dataset```: use [```00b_Freesurfer2AFNI.evaluation.CreateSwarm.sh```](../code/bash/00b_Freesurfer2AFNI.evaluation.CreateSwarm.sh)
+* ```Evaluation Dataset```: use [```S00b_Freesurfer2AFNI.evaluation.CreateSwarm.sh```](../code/bash/00b_Freesurfer2AFNI.evaluation.CreateSwarm.sh)
 
 ### 3. Estimate spatial transformation from T1 to MNI space
 
@@ -62,7 +70,19 @@ Now, we will use AFNI program [```sswarper2```](https://afni.nimh.nih.gov/pub/di
 
 This can be accomplished using the following scripts:
 
-* ```Discovery Dataset```:
+* ```Discovery Dataset```: use [```S01_Preproc_Anat.discovery.CreateSwarm.sh```](../code/bash/S01_Preproc_Anat.discovery.CreateSwarm.sh)
 
-* ```Evaluation Dataset```:
+* ```Evaluation Dataset```: use [```S01_Preproc_Anat.evaluation.CreateSwarm.sh```](../code/bash/S01_Preproc_Anat.evaluation.CreateSwarm.sh)
+
+These scripts rely underneath on [```S01_Preproc_Anat.sh```](../code/bash/S01_Preproc_Anat.sh) to convert input files to sswarper2 from NIFTI to BRIK/HEAD format prior to calling sswarper2.
+
+### 4. NORDIC Denoising
+
+[NORDIC](https://www.sciencedirect.com/science/article/pii/S1053811920310247) has been recently proposed as a way to reduce the amount of thermal noise in fMRI data. As part of this project, we will test the effects of running NORDIC in different preprocessing pipelines, and, importantly its interaction with tedana denoising.
+
+NORDIC denoising (when applicable) must be performed on functional data prior to any other pre-processing step. 
+
+There are different flavors of NORDIC, with one version requiring both magnitude and phase data, and another version requiring only magnitude data. Here we use the magnitude-only version, as no phase data is available for either dataset.
+
+Here we use
 
