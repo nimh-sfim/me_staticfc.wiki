@@ -38,7 +38,7 @@ Pre-processing for both datasets was conducted as follows:
 
 ### 1. Pre-process anatomical scans with Freesurfer
 
-We run T1 scans through Freesurfer ```recon-all``` pipeline prior to any other analyses. The main purpose for doing this is to have subject specific masks of the grey matter ribbon, white matter and CSF compartments that will be used later as part of basic denoiding.
+We run T1 scans through Freesurfer [```recon-all``` pipeline](https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all) prior to any other analyses. The main purpose for doing this is to have subject specific masks of the grey matter ribbon, white matter and CSF compartments that will be used later as part of basic denoiding.
 
 This is accomplished using the following scripts:
 
@@ -48,10 +48,21 @@ This is accomplished using the following scripts:
 
 ### 2. Convert freesurfer outputs to SUMA/AFNI readable files
 
-Next, we run AFNI program ```@SUMA_Make_Spec_FS``` to convert Freesurfer surfaces to SUMA format and parcellation files to NIFTI format.
+Next, we run AFNI program [```@SUMA_Make_Spec_FS```](https://afni.nimh.nih.gov/pub/dist/doc/program_help/@SUMA_Make_Spec_FS.html) to convert Freesurfer surfaces to SUMA format and parcellation files to NIFTI format.
 
 This is accomplished using the following scripts:
 
 * ```Discovery Dataset```: use [```00b_Freesurfer2AFNI.discovery.CreateSwarm.sh```](../code/bash/00b_Freesurfer2AFNI.discovery.CreateSwarm.sh)
 
 * ```Evaluation Dataset```: use [```00b_Freesurfer2AFNI.evaluation.CreateSwarm.sh```](../code/bash/00b_Freesurfer2AFNI.evaluation.CreateSwarm.sh)
+
+### 3. Estimate spatial transformation from T1 to MNI space
+
+Now, we will use AFNI program [```sswarper2```](https://afni.nimh.nih.gov/pub/dist/doc/program_help/sswarper2.html) to estimate a combination of linear and non-linear transformation to bring each subject T1 high resolution anatomical data into MNI space, as defined by the template ```MNI152_2009_template_SSW```
+
+This can be accomplished using the following scripts:
+
+* ```Discovery Dataset```:
+
+* ```Evaluation Dataset```:
+
