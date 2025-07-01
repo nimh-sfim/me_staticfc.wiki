@@ -146,3 +146,6 @@ So, in a nutshell, depending on whether or not we apply NORDIC denoising and on 
 
 <u>8. Tedana-robustica with NORDIC on</u>
    * Same as Pipeline 4 but providing as input to the pipeline data the outputs from running NORDIC magnitude-only denoising.
+
+To implement all these pipelines we use a combination of scripts and notebooks that I will describe next:
+
