@@ -108,3 +108,33 @@ Once we have estimates of thermal noise for all scans and echoes, we use noteboo
 
 <center>[ADD FIGURE HERE]</center>
 
+### 6. Pre-process Functional Data
+
+In this project we will pre-process the functional data using several different pipelines that differ in terms of:
+
+* Whether or not we apply NORDIC denoising prior to any additional pre-processing step.
+* Whether or not we include the Global Signal as a nuisance regressor
+* Whether or not we include tedana "rejected" components as additional nuisance regressors
+* Whether or not tedana uses fastica or robustica during component estimation.
+
+So, in a nutshell, depending on whether or not we apply NORDIC denoising and on which nuisance signals we incorporate as regressors on the regression step, we end up with 8 different pre-processing pipelines
+
+1. Basic Pipeline with NORDIC off
+   * Despiking
+   * Time-shift correction
+   * Head motion estimation
+   * Spatial normalization towards MNI space (pre-computed as explained above)
+   * Nuisance regression: Motion + First Derivative of Motion + 5th order Legendre Polynomial + aCompCorr
+
+2. GSR with NORDIC off
+   * Same as Pipeline 1 but also including the Global Signal as an additional regressor.
+
+3. Tedana-fastica with NORDIC off
+   * Same as Pipeline 1 but also including "rejected" components estimated with [tedana](https://tedana.readthedocs.io/en/stable/) using fastica.
+
+4. Tedana-robustica with NORDIC off:
+   * Same as Pipeline 1 but also including "rejected" components estimates with [tedana](https://tedana.readthedocs.io/en/stable/) using [robustICA](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-022-05043-9).   
+
+* Basic Deno
+* NORDIC on/off: We will separately provide as inputs to pre-processing scripts both 
+We will rely on AFNI's ```afni_proc.py``` for initial pre-processing of the data. We will then rely on additional notebooks and bash scripts for alternative pre-processing pipelines. 
