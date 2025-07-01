@@ -119,22 +119,30 @@ In this project we will pre-process the functional data using several different 
 
 So, in a nutshell, depending on whether or not we apply NORDIC denoising and on which nuisance signals we incorporate as regressors on the regression step, we end up with 8 different pre-processing pipelines
 
-1. Basic Pipeline with NORDIC off
+<u>1. Basic pipeline with NORDIC off</u>
    * Despiking
    * Time-shift correction
    * Head motion estimation
    * Spatial normalization towards MNI space (pre-computed as explained above)
    * Nuisance regression: Motion + First Derivative of Motion + 5th order Legendre Polynomial + aCompCorr
 
-2. GSR with NORDIC off
+<u>2. GSR with NORDIC off</u>
    * Same as Pipeline 1 but also including the Global Signal as an additional regressor.
 
-3. Tedana-fastica with NORDIC off
+<u>3. Tedana-fastica with NORDIC off</u>
    * Same as Pipeline 1 but also including "rejected" components estimated with [tedana](https://tedana.readthedocs.io/en/stable/) using fastica.
 
-4. Tedana-robustica with NORDIC off:
+<u>4. Tedana-robustica with NORDIC off</u>
    * Same as Pipeline 1 but also including "rejected" components estimates with [tedana](https://tedana.readthedocs.io/en/stable/) using [robustICA](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-022-05043-9).   
 
-* Basic Deno
-* NORDIC on/off: We will separately provide as inputs to pre-processing scripts both 
-We will rely on AFNI's ```afni_proc.py``` for initial pre-processing of the data. We will then rely on additional notebooks and bash scripts for alternative pre-processing pipelines. 
+<u>5. Basic pipeline with NORDIC on</u>
+   * Same as Pipeline 1 but providing as input to the pipeline data the outputs from running NORDIC magnitude-only denoising.
+
+<u>6. GSR with NORDIC on</u>
+   * Same as Pipeline 2 but providing as input to the pipeline data the outputs from running NORDIC magnitude-only denoising.
+
+<u>7. Tedana-fastica with NORDIC on</u>
+   * Same as Pipeline 3 but providing as input to the pipeline data the outputs from running NORDIC magnitude-only denoising.
+
+<u>8. Tedana-robustica with NORDIC on</u>
+   * Same as Pipeline 4 but providing as input to the pipeline data the outputs from running NORDIC magnitude-only denoising.
