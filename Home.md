@@ -4,13 +4,14 @@ This repository contains the code used for this publication "TO BE DETERMINED"
 
 In this wiki you will find instructions of how to conduct the analyses by running all notebooks in the correct order (as described below).
 
-# Sofware Requirements
+# Software Requirements
 
-1. Matlab: it is used to run NORDIC denoising
-2. NORDIC: available [here](https://github.com/SteenMoeller/NORDIC_Raw)
-3. Freesurfer: for pre-processing of anatomical data
-4. AFNI: for pre-processing of anatomical and functional data
-5. Phython environment: please see provided [yaml](add link when available) file to see all required packages.
+1. <u>Matlab</u>: it is used to run NORDIC denoising
+2. <u>NORDIC</u>: available [here](https://github.com/SteenMoeller/NORDIC_Raw)
+3. <u>Freesurfer (v.7.4.1)</u>: for pre-processing of anatomical data
+4. <u>AFNI</u>: for pre-processing of anatomical and functional data
+5. <u>tedana (v 25.0.1)</u>: for multi-echo based automatic denoising
+5. <u>Phython 3.10 environment</u>: please see provided [yaml](add link when available) file to see all required packages.
 
 # Datasets used in this work
 
