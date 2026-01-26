@@ -1,6 +1,6 @@
 # Introduction
 
-This repository contains the code used for this publication "TO BE DETERMINED"
+This repository contains the code used for this publication: Gonzalez-Castillo et al. "A new fMRI quality metric using multi-echo information: theory, validation and applications"
 
 In this wiki you will find instructions of how to conduct the analyses by running all notebooks in the correct order (as described below).
 
