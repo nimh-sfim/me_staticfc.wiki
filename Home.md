@@ -154,4 +154,9 @@ To implement all these pipelines we use a combination of scripts and notebooks t
 
 * [```S05_Afni-Preproc-fMRI_discovery-cardiac_gated_NORDIC-on.CreateSwarm.sh```](../code/bash/S05_Afni-Preproc-fMRI_discovery-cardiac_gated_NORDIC-on.CreateSwarm.sh) and [```S05_Afni-Preproc-fMRI_discovery-constant_gated_NORDIC-on.CreateSwarm.sh```](S05_Afni-Preproc-fMRI_discovery-cardiac_gated_NORDIC-on.CreateSwarm.sh): run the basic pipeline and the tedana-fastica pipeline with NORDIC on on the evaluation dataset (i.e., pipelines 1 and 3 above). These scripts call ```afni_proc``` for each individual scan and then creates a swarm file with the calls to all resulting pre-processing scripts. Those were then submitted as batch jobs in biowulf.
 
+# Table with info regarding where each figure, table is created
+
+| Figure | Notebook |
+|:------ | :------- |
+| Supp. Fig. 2 | [```N01_ThermalNoise_before_and_after_NORDIC```](../code/notebooks/N01_ThermalNoise_before_and_after_NORDIC.ipynb) |
 
