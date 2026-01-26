@@ -158,5 +158,6 @@ To implement all these pipelines we use a combination of scripts and notebooks t
 
 | Figure | Notebook |
 |:------ | :------- |
-| Supp. Fig. 2 | [```N01_ThermalNoise_before_and_after_NORDIC```](../code/notebooks/N01_ThermalNoise_before_and_after_NORDIC.ipynb) |
+| Supp. Fig. 2.a | [```N01_ThermalNoise_beforeAafter_NORDIC.discovery```](../code/notebooks/N01_ThermalNoise_beforeAfter_NORDIC.discovery.ipynb) |
+| Supp. Fig. 2.b | [```N01_ThermalNoise_beforeAafter_NORDIC.evalaution```](../code/notebooks/N01_ThermalNoise_beforeAfter_NORDIC.evaluation.ipynb) |
 
