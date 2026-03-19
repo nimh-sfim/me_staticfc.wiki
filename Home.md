@@ -1,5 +1,3 @@
-# Home
-
 Welcome to the wiki for the analysis code associated with the manuscript: **"A new fMRI quality metric using multi-echo information: Theory, validation and applications"**
 
 This wiki is meant to help readers:
