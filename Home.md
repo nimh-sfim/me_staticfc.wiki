@@ -7,7 +7,7 @@ This wiki is meant to help readers:
 - look up the **inputs, outputs, and handoff points** of each script and notebook,
 - and find the **entry points needed to generate each figure**.
 
-## Start here, depending on your goal
+Here are a few links of where to start depending on your goals:
 
 | Goal | Start with | Then go to |
 |---|---|---|
