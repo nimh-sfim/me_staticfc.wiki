@@ -24,11 +24,11 @@ This page documents the **software stack and execution assumptions that are expl
 | Software | Why it is needed in this repo | Where it is visible in code |
 |---|---|---|
 | [AFNI](https://afni.nimh.nih.gov/) | Core preprocessing, anatomical warping, ROI extraction, FC estimation, TSNR computation, thermal-noise estimation, QC parsing, physiology handling, and figure helper scripts. | `S01_Preproc_Anat.sh`, `S03_ThermalNoise_Estimation.sh`, `S04*`, `S05*`, `S06*`, `S07*`, `S08_Basic_and_GSR_pipeline_and_ROIextract.sh`, `S09_Tedana_pipelines_and_ROIextract.sh`, `S10_SuppFigure04_GetIndividualPanels.sh`, `N02_*`, `N07_Extract_Physio_Regressors.py`, `N08_Gather_Results.py` |
-| [**FreeSurfer**](https://surfer.nmr.mgh.harvard.edu/) | T1 preprocessing and anatomical derivatives used downstream. | `S00a_Freesurfer.discovery.CreateSwarm.sh`, `S00a_Freesurfer.evaluation.CreateSwarm.sh` call `recon-all`. |
+| [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) | T1 preprocessing and anatomical derivatives used downstream. | `S00a_Freesurfer.discovery.CreateSwarm.sh`, `S00a_Freesurfer.evaluation.CreateSwarm.sh` call `recon-all`. |
 | **SUMA / AFNI FreeSurfer bridge** | Conversion of FreeSurfer outputs into SUMA/AFNI derivatives. | `S00b_Freesurfer2AFNI.discovery.CreateSwarm.sh` and `.evaluation.CreateSwarm.sh` call `@SUMA_Make_Spec_FS`, which it is distributed as part of `AFNI`. |
-| [**MATLAB**](https://www.mathworks.com/products/matlab.html) | Execution of the NORDIC denoising stage. | `code/matlab/run_NORDIC.sh` uses `module load matlab` and launches `matlab -nojvm`. |
-| [**NORDIC source code**](https://github.com/SteenMoeller/NORDIC_Raw) | The MATLAB stage calls `NIFTI_NORDIC(...)` from NORDIC Raw | `code/matlab/run_NORDIC.sh` does `addpath('/data/SFIMJGC_Introspec/NORDIC_Raw/')`. |
-| [**tedana**](https://github.com/ME-ICA/tedana) | Multi-echo denoising during AFNI preprocessing and kappa/rho estimation for the global signal. | AFNI preprocessing swarm entries activate the `tedana_2025a` python environment which includes the latest version of tedana; `code/python/GS_kappa_and_rho.py` imports `tedana.metrics.collect.generate_metrics` and `tedana.io.OutputGenerator`. |
+| [MATLAB](https://www.mathworks.com/products/matlab.html) | Execution of the NORDIC denoising stage. | `code/matlab/run_NORDIC.sh` uses `module load matlab` and launches `matlab -nojvm`. |
+| [NORDIC source code](https://github.com/SteenMoeller/NORDIC_Raw) | The MATLAB stage calls `NIFTI_NORDIC(...)` from NORDIC Raw | `code/matlab/run_NORDIC.sh` does `addpath('/data/SFIMJGC_Introspec/NORDIC_Raw/')`. |
+| [tedana](https://github.com/ME-ICA/tedana) | Multi-echo denoising during AFNI preprocessing and kappa/rho estimation for the global signal. | AFNI preprocessing swarm entries activate the `tedana_2025a` python environment which includes the latest version of tedana; `code/python/GS_kappa_and_rho.py` imports `tedana.metrics.collect.generate_metrics` and `tedana.io.OutputGenerator`. |
 
 ## Required Python Packages
 
