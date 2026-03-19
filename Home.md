@@ -16,24 +16,27 @@ Here are a few links of where to start depending on your goals:
 | Look up what a specific script or notebook reads and writes | [Script and notebook reference](Script_and_Notebook_Reference.md) | [Workflow overview and execution order](Workflow_Overview_and_Execution_Order.md) |
 | Regenerate a manuscript figure | [Figure generation guide](Figure_Generation_Guide.md) | [Script and notebook reference](Script_and_Notebook_Reference.md) if you need more detail on upstream dependencies |
 
-
 ## Datasets used in this work
-
 In this work, we utilize two different datasets:
 
-### 1. Small (n<10) Multi-Echo dataset with regular and irregular repetition time.
+1. Small (n<10) Multi-Echo dataset with regular and irregular repetition time.
+We refer to this dataset throughout the publication and code as the discovery dataset. We use this dataset to test our theoretical observations on empirical data that is both dominated by BOLD fluctuations (regular TR and low motion) and S0 fluctuations (irregular TR).
 
-We refer to this dataset throughout the publication and code as the ```discovery dataset```. We use this dataset to test our theoretical observations on empirical data that is both dominated by BOLD fluctuations (regular TR and low motion) and S0 fluctuations (irregular TR).
-- the three runtime roles used throughout the repo: SWARM generators, worker scripts, and interactive notebooks,
-- the canonical stage order from FreeSurfer through CPM,
-- where the discovery and evaluation branches differ,
-- and when figure notebooks should be run relative to the upstream workflow.
+Original Publication describing the dataset: Gonzalez-Castillo et al. "[Evaluation of multi-echo ICA denoising for task based fMRI studies: Block designs, rapid event-related designs, and cardiac-gated fMRI](https://www.sciencedirect.com/science/article/pii/S1053811916303639)" NeuroImage 2016.
+
+Access to publicly available version of the dataset: [coming soon]
+
+2. Large (n > 400) Multi-echo Dataset:
+We refer to this dataset throughout the publication and code as the evaluation dataset. We use this dataset to evaluate how pBOLD (our newly defined QC metric) can help us elucidate pre-processing issues not discernible when relying on more traditional QC metrics such as temporal signal to noise ratio.
+
+Original Publication describing the dataset: Spreng et al. "[Neurocognitive aging data release with behavioral, structural and multi-echo functional MRI measures](https://www.nature.com/articles/s41597-022-01231-7)"
+
+You can download this dataset [here](https://openneuro.org/datasets/ds003592).
 
 
+## Wiki Contents
 
-## Wiki pages
-
-### 1. [Workflow overview and execution order](Workflow_Overview_and_Execution_Order.md)
+### [Workflow overview and execution order](Workflow_Overview_and_Execution_Order.md)
 
 Use this page first if you want the big picture. It explains:
 
@@ -42,7 +45,7 @@ Use this page first if you want the big picture. It explains:
 - where the discovery and evaluation branches differ,
 - and when figure notebooks should be run relative to the upstream workflow.
 
-### 2. [Software requirements and environment assumptions](Software_Requirements_and_Environment_Assumptions.md)
+### [Software requirements and environment assumptions](Software_Requirements_and_Environment_Assumptions.md)
 
 Use this page before trying to execute anything. It documents:
 
@@ -52,7 +55,7 @@ Use this page before trying to execute anything. It documents:
 - cluster and SWARM assumptions,
 - and notebook-specific caveats that affect execution.
 
-### 3. [Script and notebook reference](Script_and_Notebook_Reference.md)
+### [Script and notebook reference](Script_and_Notebook_Reference.md)
 
 Use this page when you need file-level detail. For each active script or notebook, it records:
 
@@ -62,7 +65,7 @@ Use this page when you need file-level detail. For each active script or noteboo
 - what consumes those outputs downstream,
 - and any item-specific execution notes that are visible in the code.
 
-### 4. [Figure generation guide](Figure_Generation_Guide.md)
+### [Figure generation guide](Figure_Generation_Guide.md)
 
 Use this page when your goal is to recreate figure outputs rather than to rerun the entire workflow. It provides:
 
