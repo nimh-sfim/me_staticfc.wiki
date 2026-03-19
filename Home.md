@@ -16,6 +16,21 @@ Here are a few links of where to start depending on your goals:
 | Look up what a specific script or notebook reads and writes | [Script and notebook reference](Script_and_Notebook_Reference.md) | [Workflow overview and execution order](Workflow_Overview_and_Execution_Order.md) |
 | Regenerate a manuscript figure | [Figure generation guide](Figure_Generation_Guide.md) | [Script and notebook reference](Script_and_Notebook_Reference.md) if you need more detail on upstream dependencies |
 
+
+## Datasets used in this work
+
+In this work, we utilize two different datasets:
+
+### 1. Small (n<10) Multi-Echo dataset with regular and irregular repetition time.
+
+We refer to this dataset throughout the publication and code as the ```discovery dataset```. We use this dataset to test our theoretical observations on empirical data that is both dominated by BOLD fluctuations (regular TR and low motion) and S0 fluctuations (irregular TR).
+- the three runtime roles used throughout the repo: SWARM generators, worker scripts, and interactive notebooks,
+- the canonical stage order from FreeSurfer through CPM,
+- where the discovery and evaluation branches differ,
+- and when figure notebooks should be run relative to the upstream workflow.
+
+
+
 ## Wiki pages
 
 ### 1. [Workflow overview and execution order](Workflow_Overview_and_Execution_Order.md)
