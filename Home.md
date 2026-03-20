@@ -15,6 +15,7 @@ Here are a few links of where to start depending on your goals:
 | Check what software or cluster setup is assumed | [Software requirements and environment assumptions](Software_Requirements_and_Environment_Assumptions.md) | [Workflow overview and execution order](Workflow_Overview_and_Execution_Order.md) |
 | Look up what a specific script or notebook reads and writes | [Script and notebook reference](Script_and_Notebook_Reference.md) | [Workflow overview and execution order](Workflow_Overview_and_Execution_Order.md) |
 | Regenerate a manuscript figure | [Figure generation guide](Figure_Generation_Guide.md) | [Script and notebook reference](Script_and_Notebook_Reference.md) if you need more detail on upstream dependencies |
+| Use the stand-alone `compute_pBOLD.py` program for your own project | [compute_pBOLD usage / instrusctions](computepBOLD_usage.md) |
 
 ## Datasets used in this work
 In this work, we utilize two different datasets:
